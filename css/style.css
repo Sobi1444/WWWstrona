@@ -36,3 +36,5 @@ footer { text-align: center; font-size: .9rem; padding: 1rem; }
   nav ul { gap: 1rem; flex-wrap: wrap; }
   .wstep { display: none; }
 }
+
+.pieczatka { display: inline-block; border: 3px double var(--akcent); color: var(--akcent); padding: .25rem 1rem; text-transform: uppercase; font-weight: 700; transform: rotate(-6deg); }
