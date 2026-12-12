@@ -4,7 +4,6 @@
   --tlo: #eaf4fb;
 }
 html { scroll-behavior: smooth; }
-/* dziedziczenie: elementy potomne przejmują czcionkę i kolor z body */
 body { margin: 0; font-family: Arial, sans-serif; color: var(--ciemny); background: var(--tlo); line-height: 1.6; }
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--akcent); }
