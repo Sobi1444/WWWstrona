@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;700&display=swap');
 :root {
   --ciemny: #14365c;
   --akcent: #c1121f;
   --tlo: #eaf4fb;
 }
 html { scroll-behavior: smooth; }
+/* dziedziczenie: elementy potomne przejmują czcionkę i kolor z body */
 body { margin: 0; font-family: Arial, sans-serif; color: var(--ciemny); background: var(--tlo); line-height: 1.6; }
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--akcent); }
@@ -37,3 +39,29 @@ footer { text-align: center; font-size: .9rem; padding: 1rem; }
 }
 
 .pieczatka { display: inline-block; border: 3px double var(--akcent); color: var(--akcent); padding: .25rem 1rem; text-transform: uppercase; font-weight: 700; transform: rotate(-6deg); }
+
+/* ===== nowa szata: urzędowe druki na tle nieba ===== */
+:root { --ciemny: #172a5a; --akcent: #b4233c; --tlo: #dcecf8; --papier: #fffdf8; --niebo: #4a90c2; }
+body { font-family: "Alegreya Sans", Arial, sans-serif; font-size: 1.125rem; min-height: 100vh; display: flex; flex-direction: column;
+  background: linear-gradient(#a9d0ee, var(--tlo) 420px) no-repeat, var(--tlo); }
+header { background: var(--ciemny); border-bottom: 4px double var(--papier); box-shadow: 0 4px 0 var(--ciemny); }
+nav a { font-weight: 700; }
+main { width: 100%; box-sizing: border-box; flex: 1; padding: 2.5rem 1rem; }
+h1, h2 { font-family: Alegreya, Georgia, serif; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; }
+h1 + p { max-width: 34rem; margin: 0 auto 2.5rem; }
+h2::before { content: none; }
+.karty { gap: 1.5rem; }
+.karty section { scroll-margin-top: 1rem; }
+.karty article { background: var(--papier); border: 1px solid var(--ciemny); border-radius: 2px; padding: .75rem .75rem 1rem; box-shadow: 6px 6px 0 rgba(23,42,90,.18); }
+.karty article:hover { transform: translateY(-4px) rotate(-.5deg); }
+.karty h2 { border-bottom: 3px double var(--ciemny); padding-bottom: .4rem; }
+.karty img { display: block; width: 100%; border-radius: 1px; margin-bottom: .75rem; background: var(--niebo); }
+section[aria-label] { max-width: 34rem; margin: 2rem auto 0; background: var(--papier); border: 1px solid var(--ciemny); padding: clamp(1rem, 5vw, 2.5rem); box-shadow: 8px 8px 0 rgba(23,42,90,.18); }
+.form-label { font-weight: 700; }
+.form-control, .form-select { border-radius: 2px; border-color: #7d8bad; }
+.form-control:focus, .form-select:focus { border-color: var(--ciemny); box-shadow: 0 0 0 3px rgba(74,144,194,.4); }
+.btn-primary { --bs-btn-bg: var(--akcent); --bs-btn-border-color: var(--akcent); --bs-btn-hover-bg: #8f1b2f; --bs-btn-hover-border-color: #8f1b2f; --bs-btn-active-bg: #8f1b2f; --bs-btn-active-border-color: #8f1b2f; --bs-btn-border-radius: 2px; width: 100%; font-weight: 700; padding: .65rem; }
+.modal-content { background: var(--papier); border-radius: 2px; }
+@media (max-width: 700px) { .karty { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
